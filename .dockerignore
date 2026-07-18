@@ -1,0 +1,14 @@
+data/raw/
+data/processed/
+notebooks/
+tests/
+.git/
+.github/
+.pytest_cache/
+.ruff_cache/
+__pycache__/
+*.pyc
+venv/
+.venv/
+requirements.txt
+README.md

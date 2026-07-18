@@ -1,0 +1,127 @@
+{
+  "model_name": "RandomForest",
+  "feature_columns": [
+    "online_order",
+    "book_table",
+    "votes",
+    "approx_cost_for_two",
+    "location_freq_encoded",
+    "rest_type_freq_encoded",
+    "cuisine_count",
+    "has_dish_liked",
+    "review_count",
+    "avg_review_rating",
+    "cuisine_north_indian",
+    "cuisine_chinese",
+    "cuisine_south_indian",
+    "cuisine_fast_food",
+    "cuisine_biryani",
+    "cuisine_continental",
+    "cuisine_desserts",
+    "cuisine_cafe",
+    "cuisine_beverages",
+    "cuisine_italian",
+    "cuisine_bakery",
+    "cuisine_street_food",
+    "cuisine_pizza",
+    "cuisine_burger",
+    "cuisine_seafood",
+    "cuisine_ice_cream",
+    "cuisine_andhra",
+    "cuisine_mughlai",
+    "cuisine_rolls",
+    "cuisine_american",
+    "cuisine_kerala",
+    "cuisine_asian",
+    "cuisine_momos",
+    "cuisine_finger_food",
+    "cuisine_juices",
+    "cuisine_salad",
+    "cuisine_arabian",
+    "cuisine_kebab",
+    "cuisine_mithai",
+    "cuisine_thai"
+  ],
+  "metrics": [
+    {
+      "model": "LinearRegression",
+      "rmse": 0.2856914184581199,
+      "mae": 0.21323761940339586,
+      "r2": 0.5720097033692884
+    },
+    {
+      "model": "RandomForest",
+      "rmse": 0.16306116685038877,
+      "mae": 0.10851215244883054,
+      "r2": 0.860575009455238
+    },
+    {
+      "model": "XGBoost",
+      "rmse": 0.1788092799320759,
+      "mae": 0.12461811334592801,
+      "r2": 0.8323437914078724
+    }
+  ],
+  "top_features": [
+    {
+      "feature": "votes",
+      "importance": 0.4573970789412385
+    },
+    {
+      "feature": "avg_review_rating",
+      "importance": 0.29236733255408554
+    },
+    {
+      "feature": "review_count",
+      "importance": 0.0754126906919224
+    },
+    {
+      "feature": "approx_cost_for_two",
+      "importance": 0.029598924239072184
+    },
+    {
+      "feature": "location_freq_encoded",
+      "importance": 0.026313896601585448
+    },
+    {
+      "feature": "rest_type_freq_encoded",
+      "importance": 0.018095771663619104
+    },
+    {
+      "feature": "has_dish_liked",
+      "importance": 0.015743451129908523
+    },
+    {
+      "feature": "cuisine_count",
+      "importance": 0.012316254121797996
+    },
+    {
+      "feature": "online_order",
+      "importance": 0.009436318853309231
+    },
+    {
+      "feature": "cuisine_north_indian",
+      "importance": 0.005812989713932701
+    },
+    {
+      "feature": "cuisine_chinese",
+      "importance": 0.005719018308950475
+    },
+    {
+      "feature": "book_table",
+      "importance": 0.00453978980410206
+    },
+    {
+      "feature": "cuisine_biryani",
+      "importance": 0.004253617537362622
+    },
+    {
+      "feature": "cuisine_pizza",
+      "importance": 0.0036208017536260902
+    },
+    {
+      "feature": "cuisine_street_food",
+      "importance": 0.00280270453959125
+    }
+  ]
+}

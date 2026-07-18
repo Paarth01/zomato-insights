@@ -1,0 +1,12 @@
+# Runtime-only dependencies for the deployed API - excludes jupyter/matplotlib/seaborn/
+# nltk/pytest, which are only needed for local development (see requirements.txt).
+# xgboost is included in case a future retrain picks XGBoost over RandomForest as the
+# best model (src/train.py always saves whichever model wins by RMSE).
+pandas>=2.0
+numpy>=1.24
+scikit-learn==1.8.0
+xgboost>=2.0
+joblib>=1.3
+fastapi>=0.110
+uvicorn[standard]>=0.29
+pydantic>=2.6

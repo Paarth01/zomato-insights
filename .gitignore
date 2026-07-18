@@ -1,0 +1,23 @@
+# Data (raw file is ~575MB - too large for git, keep local only)
+data/raw/*.csv
+data/processed/*.csv
+
+# Model artifacts ARE committed (src/models/*.joblib, *.json) - they're needed for
+# deployment and are small enough post-compression (~13MB total). Do not ignore them.
+
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+*.egg-info/
+.venv/
+venv/
+
+# Notebooks
+.ipynb_checkpoints/
+
+# OS
+.DS_Store
+
+# Env
+.env
