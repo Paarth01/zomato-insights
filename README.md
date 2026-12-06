@@ -1,6 +1,6 @@
 # Zomato Restaurant Insights
 
-End-to-end ML project on the Zomato Bangalore Restaurants dataset (~52k restaurants):
+End-to-end ML project on the Zomato Bangalore Restaurants dataset (~52K restaurant listings):
 rating prediction from structured features + sentiment analysis on review text, served
 via a FastAPI endpoint.
 
@@ -91,7 +91,7 @@ python -m src.sentiment train --input data/processed/reviews_long.csv --output s
 
 `extract` flattens the raw `reviews_list` column (one restaurant → many reviews) into
 `reviews_long.csv`, one row per individual review with its own star rating and text —
-1,317,699 reviews across 8,792 restaurants that have review text. `train` derives a
+1,317,699 reviews (the raw CSV has 8,792 unique restaurant names). `train` derives a
 3-class sentiment label from each review's star rating (≤2.5 negative, 3–3.5 neutral,
 >3.5 positive), then fits TF-IDF + Logistic Regression to predict sentiment from **text
 alone** — the model never sees the star rating at inference time, which is what makes it
@@ -214,7 +214,7 @@ curl http://localhost:8000/health
 
 ## Model results
 
-Trained on 41,622 restaurants with a valid rating (80/20 train/test split), predicting
+Trained on 41,622 listings with a valid rating (80/20 train/test split), predicting
 `rate` (observed range 1.8–4.9):
 
 | Model | RMSE | MAE | R² |
