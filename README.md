@@ -105,7 +105,7 @@ Saves `src/models/sentiment_model.joblib` and `src/models/sentiment_vectorizer.j
 
 1. Rating distribution - ratings cluster tightly in ~3.4-4.3, explaining why the
    model's RMSE of 0.16 should be read against a narrow band, not the full 0-5 scale
-2. Cost vs rating - only a weak relationship (correlation ~0.2)
+2. Cost vs rating - only a weak relationship (correlation 0.387)
 3. Top cuisines by count vs by average rating
 4. Restaurant density by locality - a long-tail distribution that justifies the
    frequency-encoding choice over one-hot encoding
