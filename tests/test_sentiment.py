@@ -1,5 +1,6 @@
 import pandas as pd
 import pytest
+from sklearn.model_selection import train_test_split
 
 from src.sentiment import (
     _parse_review_tuples,
@@ -56,6 +57,39 @@ def test_prepare_labeled_data_drops_short_reviews_and_labels():
     # "ok" is too short (<=5 chars after cleaning) and gets dropped
     assert len(result) == 2
     assert set(result["sentiment"]) == {"positive", "neutral"}
+
+
+def test_duplicate_reviews_cannot_straddle_train_and_test(monkeypatch):
+    """The same outlet listed several times repeats its reviews. Each review below appears
+    3 times in raw form (differing only in scrape artifacts that clean_text removes); after
+    prepare_labeled_data no identical text may end up in both train and test."""
+    base = (
+        [(5.0, f"loved the food here, visit {i}") for i in range(20)]
+        + [(1.0, f"hated the food here, visit {i}") for i in range(20)]
+        + [(3.0, f"average food here, visit {i}") for i in range(20)]
+    )
+    rows = [(rating, raw.format(text)) for rating, text in base for raw in ("RATED\n  {}", "RATED {}", "{}  ")]
+    long_df = pd.DataFrame(
+        {
+            "restaurant_name": ["A"] * len(rows),
+            "review_rating": [rating for rating, _ in rows],
+            "review_text": [text for _, text in rows],
+        }
+    )
+
+    labeled = prepare_labeled_data(long_df)
+    assert len(labeled) == len(base)
+
+    splits = {}
+
+    def capturing_split(*args, **kwargs):
+        out = train_test_split(*args, **kwargs)
+        splits["train"], splits["test"] = out[0], out[1]
+        return out
+
+    monkeypatch.setattr("src.sentiment.train_test_split", capturing_split)
+    train_classifier(labeled, max_samples=1000)
+    assert set(splits["train"]).isdisjoint(splits["test"])
 
 
 def test_aggregate_restaurant_sentiment_produces_distribution():
