@@ -9,7 +9,7 @@ via a FastAPI endpoint.
 Most public notebooks on this dataset stop at EDA. This one is built as a full pipeline:
 data cleaning → feature engineering on high-cardinality categoricals (93 locations, 93
 restaurant types, 2700+ cuisine combinations) → a trained regression model → an NLP
-sentiment layer on 500K+ review texts → a served API.
+sentiment layer on ~1.3M review texts → a served API.
 
 ## Status
 
@@ -89,9 +89,12 @@ python -m src.sentiment extract --input data/raw/zomato.csv --output data/proces
 python -m src.sentiment train --input data/processed/reviews_long.csv --output src/models/
 ```
 
-`extract` flattens the raw `reviews_list` column (one restaurant → many reviews) into
+`extract` flattens the raw `reviews_list` column (one listing row → many reviews) into
 `reviews_long.csv`, one row per individual review with its own star rating and text —
-1,317,699 reviews (the raw CSV has 8,792 unique restaurant names). `train` derives a
+1,317,699 review texts across all listing rows (the raw CSV has 8,792 unique restaurant
+names). The count is per listing row, not deduplicated: an outlet that appears in several
+listings contributes its reviews once per listing, and those repeats are included.
+`train` derives a
 3-class sentiment label from each review's star rating (≤2.5 negative, 3–3.5 neutral,
 >3.5 positive), then fits TF-IDF + Logistic Regression to predict sentiment from **text
 alone** — the model never sees the star rating at inference time, which is what makes it
