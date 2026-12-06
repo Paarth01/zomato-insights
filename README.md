@@ -215,7 +215,7 @@ curl http://localhost:8000/health
 ## Model results
 
 Trained on 41,622 restaurants with a valid rating (80/20 train/test split), predicting
-`rate` (2.5–4.9 scale):
+`rate` (observed range 1.8–4.9):
 
 | Model | RMSE | MAE | R² |
 |---|---|---|---|
