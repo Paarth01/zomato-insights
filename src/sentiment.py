@@ -102,6 +102,11 @@ def prepare_labeled_data(long_df: pd.DataFrame) -> pd.DataFrame:
     df = long_df.copy()
     df["review_text"] = df["review_text"].apply(clean_text)
     df = df[df["review_text"].str.len() > 5]  # drop empty/near-empty reviews
+    # An outlet listed several times repeats its reviews; drop identical cleaned texts so the
+    # same model input can't land in both the train and test split.
+    before = len(df)
+    df = df.drop_duplicates(subset="review_text")
+    logger.info("Dropped %d duplicate review texts (%d remain)", before - len(df), len(df))
     df["sentiment"] = df["review_rating"].apply(label_sentiment)
     logger.info("Sentiment label distribution:\n%s", df["sentiment"].value_counts())
     return df

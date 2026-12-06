@@ -176,7 +176,7 @@ def encode_cuisines(df: pd.DataFrame, top_n: int = TOP_N_CUISINES) -> pd.DataFra
 
     for cuisine in top_cuisines:
         col_name = slugify_cuisine(cuisine)
-        df[col_name] = split_cuisines.apply(lambda row: int(cuisine in row))
+        df[col_name] = split_cuisines.apply(lambda row, c=cuisine: int(c in row))
 
     df["cuisine_count"] = split_cuisines.apply(len)
     return df
