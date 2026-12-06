@@ -256,12 +256,12 @@ signal rather than noise.
 
 > **Note:** these figures, and the committed `sentiment_model.joblib` /
 > `sentiment_vectorizer.joblib`, were produced before `train` dropped exact-duplicate
-> review texts. An outlet listed several times repeats its reviews, so identical texts
-> could land in both the train and test split; the 86.2% figures may therefore be
-> optimistic. To refresh them, re-run
+> review texts. `extract` keeps every review from every listing row with no
+> deduplication, so identical texts could land in both the train and test split; the
+> 86.2% figures may therefore be optimistic. To refresh them, re-run
 > `python -m src.sentiment train --input data/processed/reviews_long.csv --output <dir>`
-> and read the logged accuracy, macro-F1 and classification report (passing
-> `--output src/models/` overwrites the artifacts the API serves).
+> and read the logged accuracy, macro-F1 and classification report (`--output` defaults
+> to `src/models/`, which overwrites the artifacts the API serves).
 
 ## License
 
